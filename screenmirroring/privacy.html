@@ -31,9 +31,9 @@
         <li><strong>App and device identifiers</strong>: an app-vendor identifier from iOS (sent to Mixpanel in current versions, and to Firebase as the user ID in upcoming versions), a random Mixpanel ID (current versions), the app instance ID that Firebase creates (upcoming versions), and the anonymous customer ID that RevenueCat creates. They are not tied to your name or Apple Account.</li>
         <li><strong>Usage events</strong>, such as features opened, TVs connected by type, casting and mirroring sessions started and stopped, and screens of the onboarding and subscription flow.</li>
         <li><strong>Device and app details</strong>: device model, iOS version, app version, language, and approximate location (city, region, and country) derived from your IP address.</li>
-        <li><strong>Names and domains</strong>: your device's name, the names of TVs you connect to, the brand and model of smart TVs the app finds on your network, and the domains of web pages you open in the app's browser.</li>
+        <li><strong>Names and domains</strong>: your device type (such as iPhone or iPad), the names of TVs you connect to, the brand and model of smart TVs the app finds on your network, and the domains of web pages you open in the app's browser.</li>
         <li><strong>Subscription status and purchase events</strong> (product, price, currency, trial or paid, purchase and expiration dates), which come from Apple. We never see your payment details.</li>
-        <li><strong>Error messages</strong>, such as the reason a connection, cast, or purchase failed.</li>
+        <li><strong>Error messages</strong>, such as the reason a connection, cast, or purchase failed. Some system error messages include the name of a file that failed to open.</li>
         <li><strong>Crash reports (upcoming versions)</strong>: device model, iOS version, app version, and technical logs from the moment of the crash.</li>
         <li><strong>Performance data (upcoming versions)</strong>: how long the app takes to start, how smoothly its screens render, and the duration, size, and response code of network requests to RevenueCat and YouTube.</li>
       </ul>
@@ -53,12 +53,12 @@
 
     <section>
       <h2>Local network</h2>
-      <p>Screen Mirroring asks for local network access to find Chromecast devices and smart TVs on your Wi-Fi network, and to send media to them. The app uses this access only to talk to devices on your network.</p>
+      <p>Screen Mirroring asks for local network access to find Chromecast devices, AirPlay devices, and smart TVs on your Wi-Fi network, and to send media to them. The app uses this access only to talk to devices on your network.</p>
     </section>
 
     <section>
       <h2>No tracking</h2>
-      <p>Screen Mirroring does not ask to track you, does not read your device's advertising identifier (IDFA), and does not share your information with advertising networks. Screen Mirroring does not show ads, and we do not sell your personal information. In upcoming versions, Firebase's advertising features are turned off, including ad storage, ad personalization, and Google Signals.</p>
+      <p>Screen Mirroring does not ask to track you, does not read your device's advertising identifier (IDFA), and does not share your information with advertising networks. Screen Mirroring does not show ads, and we do not sell your personal information. In upcoming versions, Firebase's advertising features are turned off, including ad storage and ad personalization, and we don't enable Google Signals.</p>
     </section>
 
     <section>
@@ -67,7 +67,7 @@
         <dt>Apple</dt>
         <dd>App distribution and in-app purchases. In current versions, iCloud (CloudKit) also stores your first-open date and onboarding status in your private iCloud account. <a href="https://www.apple.com/legal/privacy/">Policy</a></dd>
         <dt>RevenueCat</dt>
-        <dd>Subscription status and receipt validation. <a href="https://www.revenuecat.com/privacy">Policy</a></dd>
+        <dd>Subscription status and receipt validation. In upcoming versions, RevenueCat also receives the Firebase app instance ID so purchases can be matched to analytics. <a href="https://www.revenuecat.com/privacy">Policy</a></dd>
         <dt>Mixpanel</dt>
         <dd>Analytics for usage events in current versions. <a href="https://mixpanel.com/legal/privacy-policy">Policy</a></dd>
         <dt>Google Firebase</dt>
@@ -75,14 +75,18 @@
         <dt>Google Cast</dt>
         <dd>Google's Cast software on your iPhone and TV connects the app to your Chromecast or Google TV. <a href="https://policies.google.com/privacy">Policy</a></dd>
         <dt>GitHub</dt>
-        <dd>Hosts the receiver page that your Chromecast or Google TV loads from pasapas.studio when you connect. GitHub sees standard request data such as your TV's IP address. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Policy</a></dd>
+        <dd>In upcoming versions, hosts the receiver page that your Chromecast or Google TV loads from pasapas.studio when you connect. GitHub sees standard request data such as your TV's IP address. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Policy</a></dd>
+        <dt>Cloudflare</dt>
+        <dd>Serves pasapas.studio, including the receiver page in upcoming versions. Cloudflare sees the same standard request data, such as your TV's IP address. <a href="https://www.cloudflare.com/privacypolicy/">Policy</a></dd>
+        <dt>Netlify</dt>
+        <dd>In current versions, your Chromecast or Google TV loads a receiver page that the app's previous developer hosts on Netlify. Netlify and the previous developer can see standard request data such as your TV's IP address. <a href="https://www.netlify.com/privacy/">Policy</a></dd>
       </dl>
     </section>
 
     <section id="retention">
       <h2>Retention and deletion</h2>
-      <p>We keep analytics and performance data only as long as it helps us improve Screen Mirroring. In upcoming versions, Firebase deletes analytics data after 14 months at most, and Crashlytics keeps crash reports for up to 90 days. Screen Mirroring has no account, so deleting the app removes its data from your device. To delete data already sent to our providers, email us. Because that data isn't tied to your name, we'll work with you to identify your app installation, then delete its data within 30 days.</p>
-      <p>If you used a version that syncs with iCloud, its data stays in your private iCloud account after you update or delete the app. To delete it, open Settings, tap your name, then tap iCloud → Manage Account Storage (Manage Storage on older iOS versions) → Screen Mirroring, and delete its data from iCloud.</p>
+      <p>We keep analytics and performance data only as long as it helps us improve Screen Mirroring. In upcoming versions, we set Google Analytics to delete user-level and event-level data after 14 months. Aggregated reports that don't identify your installation may be kept longer. Crashlytics keeps crash reports for 90 days, and Performance Monitoring keeps its data for up to 60 days. Screen Mirroring has no account, so deleting the app removes its data from your device. To delete data already sent to our providers, email us. Because that data isn't tied to your name, we'll work with you to identify your app installation, then delete its data within 30 days.</p>
+      <p>If you used a version that syncs with iCloud, its data stays in your private iCloud account after you update or delete the app. To delete it, open Settings, tap your name, then tap iCloud → Storage (or Manage Account Storage) → Screen Mirroring, then tap Delete Data from iCloud.</p>
     </section>
 
     <section>
@@ -98,6 +102,7 @@
         <dt>Mail</dt>
         <dd><address style="font-style: normal">Pas à Pas Studio LLC<br>3827 Judah St<br>San Francisco, CA 94122<br>USA</address></dd>
       </dl>
+      <p>In current versions, the in-app Support button opens a form run by the app's previous developer, and the app's privacy and terms links open that developer's pages. To reach us, email <a href="mailto:hello@pasapas.studio">hello@pasapas.studio</a>. Upcoming versions link to this site.</p>
     </section>
   </main>
 
