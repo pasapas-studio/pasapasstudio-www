@@ -21,19 +21,21 @@
 
     <section>
       <p>This notice supplements the <a href="/privacy">Pas à Pas Studio Privacy Policy</a> for the Screen Mirroring iOS app. It describes what Screen Mirroring specifically collects and who it shares information with. Where this notice and the general policy differ, this notice applies to Screen Mirroring.</p>
-      <p>Screen Mirroring has no accounts. We don't ask for your name, email address, contacts, location, or health data. Current versions store the date you first opened the app and whether you finished onboarding in your private iCloud account, using Apple's CloudKit. We can't access your iCloud account. Upcoming versions stop this. Other settings stay on your device.</p>
+      <p>Screen Mirroring has no accounts. We don't ask for your name, email address, contacts, location, or health data. Current versions store the date you first opened the app and whether you finished onboarding in your private iCloud account, using Apple's CloudKit. We can't access your iCloud account. Upcoming versions stop syncing with iCloud and keep these settings on your device only. Data synced earlier stays in your iCloud account until you delete it, as <a href="#retention">Retention and deletion</a> describes. Other settings stay on your device.</p>
     </section>
 
     <section>
       <h2>What Screen Mirroring collects</h2>
-      <p>Current versions of Screen Mirroring send analytics to Mixpanel. Upcoming versions replace Mixpanel with Google Firebase Analytics, and add Firebase Crashlytics for crash reports.</p>
+      <p>Current versions of Screen Mirroring send analytics to Mixpanel. Upcoming versions replace Mixpanel with Google Firebase. They use Firebase Analytics for usage events, Firebase Crashlytics for crash reports, and Firebase Performance Monitoring for app performance. This data is linked to an identifier for your app installation, not to your name, and we don't use it to track you or show you ads.</p>
       <ul>
-        <li><strong>App and device identifiers</strong>: an app-vendor identifier from iOS and a random Mixpanel ID (current versions, sent to Mixpanel), the app instance ID that Firebase creates (upcoming versions), and the anonymous customer ID that RevenueCat creates. They are not tied to your name or Apple Account.</li>
+        <li><strong>App and device identifiers</strong>: an app-vendor identifier from iOS (sent to Mixpanel in current versions, and to Firebase as the user ID in upcoming versions), a random Mixpanel ID (current versions), the app instance ID that Firebase creates (upcoming versions), and the anonymous customer ID that RevenueCat creates. They are not tied to your name or Apple Account.</li>
         <li><strong>Usage events</strong>, such as features opened, TVs connected by type, casting and mirroring sessions started and stopped, and screens of the onboarding and subscription flow.</li>
         <li><strong>Device and app details</strong>: device model, iOS version, app version, language, and approximate location (city, region, and country) derived from your IP address.</li>
-        <li><strong>Names and domains (current versions)</strong>: your device's name, the names of TVs you connect to, the brand and model of smart TVs the app finds on your network, and the domains of web pages you open in the app's browser.</li>
+        <li><strong>Names and domains</strong>: your device's name, the names of TVs you connect to, the brand and model of smart TVs the app finds on your network, and the domains of web pages you open in the app's browser.</li>
         <li><strong>Subscription status and purchase events</strong> (product, price, currency, trial or paid, purchase and expiration dates), which come from Apple. We never see your payment details.</li>
+        <li><strong>Error messages</strong>, such as the reason a connection, cast, or purchase failed.</li>
         <li><strong>Crash reports (upcoming versions)</strong>: device model, iOS version, app version, and technical logs from the moment of the crash.</li>
+        <li><strong>Performance data (upcoming versions)</strong>: how long the app takes to start, how smoothly its screens render, and the duration, size, and response code of network requests to RevenueCat and YouTube.</li>
       </ul>
       <p>Usage events never include the photos, videos, files, drawings, or camera images you cast, or the content or full address of web pages.</p>
     </section>
@@ -42,11 +44,11 @@
       <h2>Your media stays on your local network</h2>
       <p>When you cast or mirror, your iPhone sends the content directly to your TV over your Wi-Fi network. It does not pass through our servers, and we never receive a copy of it.</p>
       <ul>
-        <li><strong>Photos and videos.</strong> You pick photos and videos with the iOS photo picker, and Screen Mirroring reads only the ones you pick, so it can cast them to your TV. The app never asks for access to your photo library.</li>
+        <li><strong>Photos and videos.</strong> You pick photos and videos with the iOS photo picker, and Screen Mirroring reads only the ones you pick, so it can cast them to your TV. Picking photos and videos doesn't give the app access to your photo library. If you save an image from a web page in the app's browser, iOS asks whether Screen Mirroring can add photos to your library. This permission lets the app add photos, not see the photos you already have.</li>
         <li><strong>Camera and microphone.</strong> The live camera feature streams your camera and microphone to your TV in real time. Nothing is recorded or stored. Screen Mirroring asks for these permissions only when you open the live camera.</li>
         <li><strong>Screen mirroring.</strong> The broadcast streams your screen and your iPhone's sound to your TV only while the broadcast runs. Nothing is recorded or stored.</li>
       </ul>
-      <p>You can turn off camera, microphone, and local network access at any time in Settings → Screen Mirroring.</p>
+      <p>You can turn off camera, microphone, photo library, and local network access at any time in Settings → Screen Mirroring.</p>
     </section>
 
     <section>
@@ -56,20 +58,20 @@
 
     <section>
       <h2>No tracking</h2>
-      <p>Screen Mirroring does not ask to track you, does not read your device's advertising identifier (IDFA), and does not share your information with advertising networks. Screen Mirroring does not show ads, and we do not sell your personal information.</p>
+      <p>Screen Mirroring does not ask to track you, does not read your device's advertising identifier (IDFA), and does not share your information with advertising networks. Screen Mirroring does not show ads, and we do not sell your personal information. In upcoming versions, Firebase's advertising features are turned off, including ad storage, ad personalization, and Google Signals.</p>
     </section>
 
     <section>
       <h2>Service providers</h2>
       <dl>
         <dt>Apple</dt>
-        <dd>App distribution and in-app purchases.</dd>
+        <dd>App distribution and in-app purchases. In current versions, iCloud (CloudKit) also stores your first-open date and onboarding status in your private iCloud account. <a href="https://www.apple.com/legal/privacy/">Policy</a></dd>
         <dt>RevenueCat</dt>
         <dd>Subscription status and receipt validation. <a href="https://www.revenuecat.com/privacy">Policy</a></dd>
         <dt>Mixpanel</dt>
         <dd>Analytics for usage events in current versions. <a href="https://mixpanel.com/legal/privacy-policy">Policy</a></dd>
         <dt>Google Firebase</dt>
-        <dd>Analytics for usage events, and Crashlytics for crash reports, in upcoming versions. <a href="https://firebase.google.com/support/privacy">Policy</a></dd>
+        <dd>Analytics for usage events, Crashlytics for crash reports, and Performance Monitoring for app performance, in upcoming versions. <a href="https://firebase.google.com/support/privacy">Policy</a></dd>
         <dt>Google Cast</dt>
         <dd>Google's Cast software on your iPhone and TV connects the app to your Chromecast or Google TV. <a href="https://policies.google.com/privacy">Policy</a></dd>
         <dt>GitHub</dt>
@@ -77,9 +79,10 @@
       </dl>
     </section>
 
-    <section>
+    <section id="retention">
       <h2>Retention and deletion</h2>
-      <p>We keep analytics data only as long as it helps us improve Screen Mirroring, and crash reports for up to 90 days. Screen Mirroring has no account, so deleting the app removes its data from your device. To delete data already sent to our providers, email us. Because that data isn't tied to your name, we'll work with you to identify your app installation, then delete its data within 30 days.</p>
+      <p>We keep analytics and performance data only as long as it helps us improve Screen Mirroring. In upcoming versions, Firebase deletes analytics data after 14 months at most, and Crashlytics keeps crash reports for up to 90 days. Screen Mirroring has no account, so deleting the app removes its data from your device. To delete data already sent to our providers, email us. Because that data isn't tied to your name, we'll work with you to identify your app installation, then delete its data within 30 days.</p>
+      <p>If you used a version that syncs with iCloud, its data stays in your private iCloud account after you update or delete the app. To delete it, open Settings, tap your name, then tap iCloud → Manage Account Storage (Manage Storage on older iOS versions) → Screen Mirroring, and delete its data from iCloud.</p>
     </section>
 
     <section>
