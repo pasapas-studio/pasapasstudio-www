@@ -26,14 +26,16 @@
 
     <section>
       <h2>What Screen Mirroring collects</h2>
+      <p>Current versions of Screen Mirroring send analytics to Mixpanel. Upcoming versions replace Mixpanel with Google Firebase Analytics, and add Firebase Crashlytics for crash reports.</p>
       <ul>
-        <li><strong>App and device identifiers</strong>, such as the app instance ID that Google Firebase creates and the anonymous customer ID that RevenueCat creates. They are not tied to your name or Apple Account.</li>
+        <li><strong>App and device identifiers</strong>: the identifier Apple assigns to the app on your device (current versions, sent to Mixpanel), the app instance ID that Firebase creates (upcoming versions), and the anonymous customer ID that RevenueCat creates. They are not tied to your name or Apple Account.</li>
         <li><strong>Usage events</strong>, such as features opened, TVs connected by type, casting and mirroring sessions started and stopped, and screens of the onboarding and subscription flow.</li>
         <li><strong>Device and app details</strong>: device model, iOS version, app version, language, and approximate region.</li>
+        <li><strong>Names and domains (current versions)</strong>: your device's name, the names of TVs you connect to, and the domains of web pages you open in the app's browser.</li>
         <li><strong>Subscription status and purchase events</strong> (product, price, currency, trial or paid), which come from Apple. We never see your payment details.</li>
-        <li><strong>Crash reports</strong>: device model, iOS version, app version, and technical logs from the moment of the crash.</li>
+        <li><strong>Crash reports (upcoming versions)</strong>: device model, iOS version, app version, and technical logs from the moment of the crash.</li>
       </ul>
-      <p>Usage events never include the photos, videos, files, web pages, drawings, or camera images you cast.</p>
+      <p>Usage events never include the photos, videos, files, drawings, or camera images you cast, or the content or full address of web pages.</p>
     </section>
 
     <section>
@@ -64,8 +66,10 @@
         <dd>App distribution and in-app purchases.</dd>
         <dt>RevenueCat</dt>
         <dd>Subscription status and receipt validation. <a href="https://www.revenuecat.com/privacy">Policy</a></dd>
+        <dt>Mixpanel</dt>
+        <dd>Analytics for usage events in current versions. <a href="https://mixpanel.com/legal/privacy-policy">Policy</a></dd>
         <dt>Google Firebase</dt>
-        <dd>Analytics for usage events, and Crashlytics for crash reports. <a href="https://firebase.google.com/support/privacy">Policy</a></dd>
+        <dd>Analytics for usage events, and Crashlytics for crash reports, in upcoming versions. <a href="https://firebase.google.com/support/privacy">Policy</a></dd>
         <dt>Google Cast</dt>
         <dd>Google's Cast software on your iPhone and TV connects the app to your Chromecast or Google TV. <a href="https://policies.google.com/privacy">Policy</a></dd>
         <dt>GitHub</dt>
