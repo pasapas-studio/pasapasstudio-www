@@ -21,18 +21,18 @@
 
     <section>
       <p>This notice supplements the <a href="/privacy">Pas à Pas Studio Privacy Policy</a> for the Screen Mirroring iOS app. It describes what Screen Mirroring specifically collects and who it shares information with. Where this notice and the general policy differ, this notice applies to Screen Mirroring.</p>
-      <p>Screen Mirroring has no accounts. We don't ask for your name, email address, contacts, location, or health data. The app does not sync anything to iCloud. Its settings stay on your device.</p>
+      <p>Screen Mirroring has no accounts. We don't ask for your name, email address, contacts, location, or health data. Current versions store the date you first opened the app and whether you finished onboarding in your private iCloud account, using Apple's CloudKit. We can't access your iCloud account. Upcoming versions stop this. Other settings stay on your device.</p>
     </section>
 
     <section>
       <h2>What Screen Mirroring collects</h2>
       <p>Current versions of Screen Mirroring send analytics to Mixpanel. Upcoming versions replace Mixpanel with Google Firebase Analytics, and add Firebase Crashlytics for crash reports.</p>
       <ul>
-        <li><strong>App and device identifiers</strong>: the identifier Apple assigns to the app on your device (current versions, sent to Mixpanel), the app instance ID that Firebase creates (upcoming versions), and the anonymous customer ID that RevenueCat creates. They are not tied to your name or Apple Account.</li>
+        <li><strong>App and device identifiers</strong>: an app-vendor identifier from iOS and a random Mixpanel ID (current versions, sent to Mixpanel), the app instance ID that Firebase creates (upcoming versions), and the anonymous customer ID that RevenueCat creates. They are not tied to your name or Apple Account.</li>
         <li><strong>Usage events</strong>, such as features opened, TVs connected by type, casting and mirroring sessions started and stopped, and screens of the onboarding and subscription flow.</li>
-        <li><strong>Device and app details</strong>: device model, iOS version, app version, language, and approximate region.</li>
-        <li><strong>Names and domains (current versions)</strong>: your device's name, the names of TVs you connect to, and the domains of web pages you open in the app's browser.</li>
-        <li><strong>Subscription status and purchase events</strong> (product, price, currency, trial or paid), which come from Apple. We never see your payment details.</li>
+        <li><strong>Device and app details</strong>: device model, iOS version, app version, language, and approximate location (city, region, and country) derived from your IP address.</li>
+        <li><strong>Names and domains (current versions)</strong>: your device's name, the names of TVs you connect to, the brand and model of smart TVs the app finds on your network, and the domains of web pages you open in the app's browser.</li>
+        <li><strong>Subscription status and purchase events</strong> (product, price, currency, trial or paid, purchase and expiration dates), which come from Apple. We never see your payment details.</li>
         <li><strong>Crash reports (upcoming versions)</strong>: device model, iOS version, app version, and technical logs from the moment of the crash.</li>
       </ul>
       <p>Usage events never include the photos, videos, files, drawings, or camera images you cast, or the content or full address of web pages.</p>
@@ -42,11 +42,11 @@
       <h2>Your media stays on your local network</h2>
       <p>When you cast or mirror, your iPhone sends the content directly to your TV over your Wi-Fi network. It does not pass through our servers, and we never receive a copy of it.</p>
       <ul>
-        <li><strong>Photos and videos.</strong> Screen Mirroring reads only the photos and videos you pick, so it can cast them to your TV.</li>
+        <li><strong>Photos and videos.</strong> You pick photos and videos with the iOS photo picker, and Screen Mirroring reads only the ones you pick, so it can cast them to your TV. The app never asks for access to your photo library.</li>
         <li><strong>Camera and microphone.</strong> The live camera feature streams your camera and microphone to your TV in real time. Nothing is recorded or stored. Screen Mirroring asks for these permissions only when you open the live camera.</li>
         <li><strong>Screen mirroring.</strong> The broadcast streams your screen and your iPhone's sound to your TV only while the broadcast runs. Nothing is recorded or stored.</li>
       </ul>
-      <p>You can turn off any of these permissions at any time in Settings → Screen Mirroring.</p>
+      <p>You can turn off camera, microphone, and local network access at any time in Settings → Screen Mirroring.</p>
     </section>
 
     <section>
