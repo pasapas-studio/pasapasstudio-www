@@ -196,19 +196,43 @@
     const still = document.getElementById('still');
     const playerManager = context.getPlayerManager();
     let latestStillId = null;
+    const preloaded = new Map();
 
     function hideStill() {
       latestStillId = null;
+      preloaded.clear();
       still.style.display = 'none';
       still.replaceChildren();
     }
 
+    function loadImage(url) {
+      const img = new Image();
+      img.src = url;
+      return img.decode().then(() => img);
+    }
+
+    function preloadStill(url) {
+      if (preloaded.has(url)) return;
+      const pending = loadImage(url);
+      pending.catch(() => {});
+      preloaded.set(url, pending);
+      while (preloaded.size > 2) preloaded.delete(preloaded.keys().next().value);
+    }
+
+    async function decodedImage(url) {
+      const pending = preloaded.get(url);
+      preloaded.delete(url);
+      if (pending) {
+        try { return await pending; } catch (e) {}
+      }
+      return loadImage(url);
+    }
+
     async function showStill(msg, senderId) {
       latestStillId = msg.id;
-      const img = new Image();
-      img.src = msg.url;
+      let img;
       try {
-        await img.decode();
+        img = await decodedImage(msg.url);
       } catch (e) {
         context.sendCustomMessage(STILL_NS, senderId, {
           type: 'failed', id: msg.id, message: 'The TV could not load the image.'
@@ -230,6 +254,8 @@
       const msg = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
       if (msg.type === 'show') {
         showStill(msg, event.senderId);
+      } else if (msg.type === 'preload') {
+        preloadStill(msg.url);
       } else if (msg.type === 'hide') {
         hideStill();
       }
