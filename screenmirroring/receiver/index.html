@@ -17,10 +17,19 @@
       background: #000;
       z-index: 10;
     }
+    /* Photos, slideshow, whiteboard and browser pages, on top of the media player */
+    #still {
+      display: none;
+      position: fixed; inset: 0;
+      background: #000;
+      z-index: 5;
+    }
+    #still img { width: 100%; height: 100%; object-fit: contain; }
   </style>
 </head>
 <body>
   <cast-media-player></cast-media-player>
+  <div id="still"></div>
   <video id="mirror" autoplay muted playsinline></video>
   <audio id="mirrorAudio" autoplay></audio>
 
@@ -175,16 +184,67 @@
     context.addCustomMessageListener(MIRROR_NS, (event) => {
       const msg = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
       if (msg.type === 'offer') {
+        hideStill();
         handleOffer(msg, event.senderId);
       } else if (msg.type === 'stop') {
         stopMirroring();
       }
     });
 
-    // A new media load (photo / video / YouTube) replaces the mirror view.
-    context.getPlayerManager().setMessageInterceptor(
+    // ---------------------------------------------------------------------
+    // Still images (photo, slideshow, whiteboard, browser page).
+    // A media LOAD blanks the screen before it paints the next image, so
+    // stills bypass the media player: the next image is decoded off screen
+    // and only then replaces the current one. Each "show" gets a "shown" or
+    // "failed" reply with the same id. Must match ChromecastService.
+    // ---------------------------------------------------------------------
+    const STILL_NS = 'urn:x-cast:com.mirror-screen.image';
+    const still = document.getElementById('still');
+    const playerManager = context.getPlayerManager();
+    let latestStillId = null;
+
+    function hideStill() {
+      latestStillId = null;
+      still.style.display = 'none';
+      still.replaceChildren();
+    }
+
+    async function showStill(msg, senderId) {
+      latestStillId = msg.id;
+      const img = new Image();
+      img.src = msg.url;
+      try {
+        await img.decode();
+      } catch (e) {
+        context.sendCustomMessage(STILL_NS, senderId, {
+          type: 'failed', id: msg.id, message: 'The TV could not load the image.'
+        });
+        return;
+      }
+      if (latestStillId === msg.id) {
+        stopMirroring();
+        if (playerManager.getPlayerState() !== cast.framework.messages.PlayerState.IDLE) {
+          playerManager.stop();
+        }
+        still.replaceChildren(img);
+        still.style.display = 'block';
+      }
+      context.sendCustomMessage(STILL_NS, senderId, { type: 'shown', id: msg.id });
+    }
+
+    context.addCustomMessageListener(STILL_NS, (event) => {
+      const msg = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
+      if (msg.type === 'show') {
+        showStill(msg, event.senderId);
+      } else if (msg.type === 'hide') {
+        hideStill();
+      }
+    });
+
+    // A new media load (video / YouTube) replaces the mirror and still views.
+    playerManager.setMessageInterceptor(
       cast.framework.messages.MessageType.LOAD,
-      (request) => { stopMirroring(); return request; }
+      (request) => { stopMirroring(); hideStill(); return request; }
     );
 
     context.start(options);
