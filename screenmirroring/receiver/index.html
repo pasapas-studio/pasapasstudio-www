@@ -17,7 +17,6 @@
       background: #000;
       z-index: 10;
     }
-    /* Photos, slideshow, whiteboard and browser pages, on top of the media player */
     #still {
       display: none;
       position: fixed; inset: 0;
@@ -191,13 +190,8 @@
       }
     });
 
-    // ---------------------------------------------------------------------
-    // Still images (photo, slideshow, whiteboard, browser page).
     // A media LOAD blanks the screen before it paints the next image, so
-    // stills bypass the media player: the next image is decoded off screen
-    // and only then replaces the current one. Each "show" gets a "shown" or
-    // "failed" reply with the same id. Must match ChromecastService.
-    // ---------------------------------------------------------------------
+    // stills bypass the media player. Must match ChromecastService.
     const STILL_NS = 'urn:x-cast:com.mirror-screen.image';
     const still = document.getElementById('still');
     const playerManager = context.getPlayerManager();
@@ -241,7 +235,6 @@
       }
     });
 
-    // A new media load (video / YouTube) replaces the mirror and still views.
     playerManager.setMessageInterceptor(
       cast.framework.messages.MessageType.LOAD,
       (request) => { stopMirroring(); hideStill(); return request; }
