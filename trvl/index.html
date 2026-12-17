@@ -31,15 +31,15 @@
     .store:hover { color: var(--bg); opacity: .88; }
     .store svg { width: 18px; height: 22px; fill: currentColor; }
     .cta .hint { color: var(--muted); font-size: .9rem; }
-    .shots { margin: 48px -24px 0; padding: 4px 24px 16px; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .shots { margin: 48px -24px 0; padding: 4px 24px 16px; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; scrollbar-width: none; }
     .shots::-webkit-scrollbar { display: none; }
     .shots figure { flex: 0 0 200px; scroll-snap-align: start; }
-    .shots img { width: 100%; display: block; border-radius: 22px; border: 1px solid var(--line); }
+    .shots img { width: 100%; height: auto; aspect-ratio: 640 / 1391; display: block; border-radius: 22px; border: 1px solid var(--line); }
     .shots figcaption { margin-top: 10px; font-size: .85rem; color: var(--muted); text-align: center; }
     @media (min-width: 760px) { .shots { margin: 56px calc((720px - 900px) / 2) 0; padding: 4px 0 16px; justify-content: center; overflow: visible; } }
     .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px 32px; margin-top: 8px; }
-    .features h3 { margin-top: 0; display: flex; align-items: center; gap: 8px; }
-    .features h3::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--trvl); flex: none; }
+    .features h3 { margin-top: 0; display: flex; align-items: baseline; gap: 8px; }
+    .features h3::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--trvl); flex: none; transform: translateY(-2px); }
     .features p { color: var(--muted); }
     .doc .modes { display: block; border-top: 1px solid var(--line); margin-top: 16px; }
     .modes div { display: grid; grid-template-columns: 11rem 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
@@ -80,19 +80,19 @@
 
     <div class="shots" aria-label="Screenshots">
       <figure>
-        <picture><source srcset="/trvl/images/01-home-dark.jpg" media="(prefers-color-scheme: dark)"><img src="/trvl/images/01-home-light.jpg" alt="Now tab: you're in Spain, day 42, with this year's top countries" loading="lazy" width="640" height="1392"></picture>
+        <picture><source srcset="/trvl/images/01-home-dark.jpg" media="(prefers-color-scheme: dark)"><img src="/trvl/images/01-home-light.jpg" alt="Now tab: you're in Spain, day 42, with this year's top countries" loading="lazy" width="640" height="1391"></picture>
         <figcaption>Where you are, day by day</figcaption>
       </figure>
       <figure>
-        <picture><source srcset="/trvl/images/04-map-dark.jpg" media="(prefers-color-scheme: dark)"><img src="/trvl/images/04-map-light.jpg" alt="World map with visited countries shaded by days spent" loading="lazy" width="640" height="1392"></picture>
+        <picture><source srcset="/trvl/images/04-map-dark.jpg" media="(prefers-color-scheme: dark)"><img src="/trvl/images/04-map-light.jpg" alt="World map with visited countries shaded by days spent" loading="lazy" width="640" height="1391"></picture>
         <figcaption>Your world, shaded by time</figcaption>
       </figure>
       <figure>
-        <picture><source srcset="/trvl/images/05-country-sheet-dark.jpg" media="(prefers-color-scheme: dark)"><img src="/trvl/images/05-country-sheet-light.jpg" alt="Country details: total days, visits, first and last visit" loading="lazy" width="640" height="1392"></picture>
+        <picture><source srcset="/trvl/images/05-country-sheet-dark.jpg" media="(prefers-color-scheme: dark)"><img src="/trvl/images/05-country-sheet-light.jpg" alt="Country details: total days, visits, first and last visit" loading="lazy" width="640" height="1391"></picture>
         <figcaption>Every country in detail</figcaption>
       </figure>
       <figure>
-        <picture><source srcset="/trvl/images/03-trips-dark.jpg" media="(prefers-color-scheme: dark)"><img src="/trvl/images/03-trips-light.jpg" alt="Trips list grouped by year" loading="lazy" width="640" height="1392"></picture>
+        <picture><source srcset="/trvl/images/03-trips-dark.jpg" media="(prefers-color-scheme: dark)"><img src="/trvl/images/03-trips-light.jpg" alt="Trips list grouped by year" loading="lazy" width="640" height="1391"></picture>
         <figcaption>Your trips, year by year</figcaption>
       </figure>
     </div>
