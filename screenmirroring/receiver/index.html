@@ -69,7 +69,8 @@
     // last 40 samples are sent each time, so samples taken while the iPhone
     // app was in the background still show up when it comes back.
     function startStats(peer, sessionId) {
-      let last = null, tick = 0;
+      const last = {};
+      let tick = 0;
       const history = [];
       const ms = (total, count) => count ? Math.round(total / count * 1000) : 0;
       statsTimer = setInterval(async () => {
@@ -82,17 +83,20 @@
             if (s.type !== 'inbound-rtp') return;
             playout[s.kind] = s.estimatedPlayoutTimestamp;
             if (s.kind === 'video') {
-              const prev = last || { timestamp: 0, bytesReceived: 0, framesReceived: 0, framesDecoded: 0, framesDropped: 0, totalDecodeTime: 0 };
-              last = s;
+              const prev = last[s.id] || { timestamp: 0, bytesReceived: 0, framesReceived: 0, framesDecoded: 0, framesDropped: 0, totalDecodeTime: 0 };
+              last[s.id] = s;
               const kbps = prev.timestamp ? Math.round((s.bytesReceived - prev.bytesReceived) * 8 / (s.timestamp - prev.timestamp)) : 0;
               const decode = ms(s.totalDecodeTime - prev.totalDecodeTime, s.framesDecoded - prev.framesDecoded);
-              if (prev.timestamp) {
+              const countedSincePrev = (key) => (s[key] || 0) - (prev[key] || 0);
+              const framesReceived = countedSincePrev('framesReceived');
+              const busiestVideoStream = !decodeWindow || framesReceived > decodeWindow.framesReceived;
+              if (prev.timestamp && busiestVideoStream) {
                 decodeWindow = {
                   seconds: (s.timestamp - prev.timestamp) / 1000,
-                  framesReceived: s.framesReceived - prev.framesReceived,
-                  framesDecoded: s.framesDecoded - prev.framesDecoded,
-                  framesDropped: s.framesDropped - prev.framesDropped,
-                  decodeSeconds: s.totalDecodeTime - prev.totalDecodeTime,
+                  framesReceived: framesReceived,
+                  framesDecoded: countedSincePrev('framesDecoded'),
+                  framesDropped: countedSincePrev('framesDropped'),
+                  decodeSeconds: countedSincePrev('totalDecodeTime'),
                   framesPerSecond: s.framesPerSecond || 0,
                   frameWidth: s.frameWidth,
                   frameHeight: s.frameHeight
