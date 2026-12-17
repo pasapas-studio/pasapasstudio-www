@@ -68,23 +68,40 @@
     // console as "[Mirror Stats]") so quality problems can be diagnosed. The
     // last 40 samples are sent each time, so samples taken while the iPhone
     // app was in the background still show up when it comes back.
-    function startStats(senderId, sessionId) {
-      let lastBytes = 0, lastTime = 0, lastDecoded = 0, lastDecodeTime = 0, tick = 0;
+    function startStats(peer, sessionId) {
+      const last = {};
+      let tick = 0;
       const history = [];
       const ms = (total, count) => count ? Math.round(total / count * 1000) : 0;
       statsTimer = setInterval(async () => {
-        if (!pc) return;
+        if (pc !== peer) return;
         try {
           const parts = [];
           const playout = {};
-          (await pc.getStats()).forEach((s) => {
+          let decodeWindow;
+          (await peer.getStats()).forEach((s) => {
             if (s.type !== 'inbound-rtp') return;
             playout[s.kind] = s.estimatedPlayoutTimestamp;
             if (s.kind === 'video') {
-              const kbps = lastTime ? Math.round((s.bytesReceived - lastBytes) * 8 / (s.timestamp - lastTime)) : 0;
-              lastBytes = s.bytesReceived; lastTime = s.timestamp;
-              const decode = ms(s.totalDecodeTime - lastDecodeTime, s.framesDecoded - lastDecoded);
-              lastDecoded = s.framesDecoded; lastDecodeTime = s.totalDecodeTime;
+              const prev = last[s.id] || { timestamp: 0, bytesReceived: 0, framesReceived: 0, framesDecoded: 0, framesDropped: 0, totalDecodeTime: 0 };
+              last[s.id] = s;
+              const kbps = prev.timestamp ? Math.round((s.bytesReceived - prev.bytesReceived) * 8 / (s.timestamp - prev.timestamp)) : 0;
+              const decode = ms(s.totalDecodeTime - prev.totalDecodeTime, s.framesDecoded - prev.framesDecoded);
+              const countedSincePrev = (key) => (s[key] || 0) - (prev[key] || 0);
+              const framesReceived = countedSincePrev('framesReceived');
+              const busiestVideoStream = !decodeWindow || framesReceived > decodeWindow.framesReceived;
+              if (prev.timestamp && busiestVideoStream) {
+                decodeWindow = {
+                  seconds: (s.timestamp - prev.timestamp) / 1000,
+                  framesReceived: framesReceived,
+                  framesDecoded: countedSincePrev('framesDecoded'),
+                  framesDropped: countedSincePrev('framesDropped'),
+                  decodeSeconds: countedSincePrev('totalDecodeTime'),
+                  framesPerSecond: s.framesPerSecond || 0,
+                  frameWidth: s.frameWidth,
+                  frameHeight: s.frameHeight
+                };
+              }
               parts.push('video ' + s.frameWidth + 'x' + s.frameHeight + ' ' + (s.framesPerSecond || 0) + 'fps ' +
                 kbps + 'kbps decoder=' + s.decoderImplementation +
                 ' dropped=' + s.framesDropped + ' lost=' + s.packetsLost + ' pli=' + s.pliCount +
@@ -107,7 +124,7 @@
           if (history.length > 40) history.shift();
           // No sender id: goes to whichever iPhone session is connected now.
           context.sendCustomMessage(MIRROR_NS, undefined, {
-            type: 'stats', sessionId: sessionId, message: history.join('\n')
+            type: 'stats', sessionId: sessionId, message: history.join('\n'), decodeWindow: decodeWindow
           });
         } catch (e) {}
       }, 3000);
@@ -138,9 +155,9 @@
         return;
       }
 
-      pc = new RTCPeerConnection({ iceServers: [] });
+      const peer = pc = new RTCPeerConnection({ iceServers: [] });
 
-      pc.ontrack = (event) => {
+      peer.ontrack = (event) => {
         // Audio and video play through separate elements; they share one
         // stream in the SDP, so the TV still keeps them in sync.
         if (event.track.kind === 'audio') {
@@ -156,22 +173,24 @@
         mirrorVideo.play().catch(() => {});
       };
 
-      pc.onconnectionstatechange = () => {
-        if (pc && (pc.connectionState === 'failed' || pc.connectionState === 'closed')) {
+      peer.onconnectionstatechange = () => {
+        if (pc === peer && (peer.connectionState === 'failed' || peer.connectionState === 'closed')) {
           stopMirroring();
         }
       };
 
       try {
-        await pc.setRemoteDescription({ type: 'offer', sdp: msg.sdp });
-        const answer = await pc.createAnswer();
-        await pc.setLocalDescription(answer);
-        await waitForIceGathering(pc);
+        await peer.setRemoteDescription({ type: 'offer', sdp: msg.sdp });
+        const answer = await peer.createAnswer();
+        await peer.setLocalDescription(answer);
+        await waitForIceGathering(peer);
+        if (pc !== peer) return;
         context.sendCustomMessage(MIRROR_NS, senderId, {
-          type: 'answer', sessionId: msg.sessionId, sdp: pc.localDescription.sdp
+          type: 'answer', sessionId: msg.sessionId, sdp: peer.localDescription.sdp
         });
-        startStats(senderId, msg.sessionId);
+        startStats(peer, msg.sessionId);
       } catch (e) {
+        if (pc !== peer) return;
         stopMirroring();
         context.sendCustomMessage(MIRROR_NS, senderId, {
           type: 'error', sessionId: msg.sessionId,
