@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schengen Calculator: Free 90/180 Days Counter | TRVL</title>
+  <meta name="description" content="Free Schengen 90/180 calculator. Add your stays to see how many days you've used, how many remain, when days free up, and how long your next trip can be. Private: your data stays in your browser.">
+  <link rel="canonical" href="https://pasapas.studio/trvl/schengen/">
+  <meta property="og:title" content="Schengen 90/180 Calculator">
+  <meta property="og:description" content="Count your Schengen days for free: days used, days left, and the latest date to leave. Your data stays in your browser.">
+  <meta property="og:url" content="https://pasapas.studio/trvl/schengen/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://pasapas.studio/trvl/images/01-home-light.jpg">
+  <meta name="apple-itunes-app" content="app-id=1487340379">
+  <link rel="icon" href="/trvl/images/icon.png">
+  <link rel="apple-touch-icon" href="/trvl/images/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    :root { --trvl: #d61f2c; --card: #fff; color-scheme: light dark; }
+    @media (prefers-color-scheme: dark) { :root { --trvl: #ff5a63; --card: #18181b; } }
+    main.doc { padding-top: min(10vh, 96px); }
+    .lede { margin-top: 20px; font-size: 1.15rem; color: var(--muted); max-width: 34em; }
+    .calc { margin-top: 36px; padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+    .calc h2 { margin-bottom: 12px; }
+    .calc h2 + .hint { margin: -6px 0 14px; }
+    .stay { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: end; padding: 12px 0; border-top: 1px solid var(--line); }
+    .stay:first-child { border-top: 0; padding-top: 0; }
+    .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .field span { font-size: .8rem; color: var(--muted); }
+    input[type=date] { font: inherit; font-size: 16px; width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+    input[type=date]:focus-visible, .calc button:focus-visible { outline: 2px solid var(--trvl); outline-offset: 2px; }
+    .stay .error { grid-column: 1 / -1; font-size: .85rem; color: var(--trvl); }
+    .calc button { font: inherit; font-size: .95rem; cursor: pointer; border-radius: 10px; min-height: 44px; }
+    .remove { width: 44px; border: 1px solid var(--line); background: none; color: var(--muted); font-size: 1.3rem !important; line-height: 1; }
+    .remove:hover { color: var(--trvl); border-color: var(--trvl); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .actions button { padding: 0 16px; border: 1px solid var(--line); background: none; color: var(--fg); }
+    .actions .primary { background: var(--trvl); border-color: var(--trvl); color: #fff; font-weight: 600; }
+    @media (prefers-color-scheme: dark) { .actions .primary { color: #16161a; } }
+    .actions button:hover { border-color: var(--trvl); }
+    .ref { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .ref .field { flex: 0 1 220px; }
+    .ref button { padding: 0 14px; border: 1px solid var(--line); background: none; color: var(--fg); }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 24px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    .stat { background: var(--card); padding: 14px 16px; min-width: 0; }
+    .stat .label { font-size: .8rem; color: var(--muted); }
+    .stat .value { font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 2rem; line-height: 1.15; margin-top: 4px; }
+    .stat .value small { font-family: Inter, system-ui, sans-serif; font-size: .9rem; color: var(--muted); font-weight: 400; }
+    .stat .value.date { font-size: 1.15rem; padding-top: 8px; white-space: nowrap; }
+    .stat .sub { font-size: .8rem; color: var(--muted); margin-top: 2px; }
+    .stat.alert .value { color: var(--trvl); }
+    .timeline { margin-top: 20px; }
+    .timeline svg { display: block; width: 100%; height: 28px; border-radius: 6px; }
+    .timeline .free { fill: color-mix(in srgb, var(--muted) 22%, transparent); }
+    .timeline .used { fill: var(--trvl); }
+    .timeline .scale { display: flex; justify-content: space-between; margin-top: 6px; font-size: .8rem; color: var(--muted); }
+    .status { margin-top: 16px; }
+    .plan { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .plan .field { max-width: 220px; }
+    .plan output { display: block; margin-top: 12px; }
+    .privacy { margin-top: 20px; font-size: .85rem; color: var(--muted); }
+    .promo { margin-top: 32px; display: flex; align-items: center; gap: 18px; padding: 20px 24px; border-radius: 18px; border: 1px solid var(--line); }
+    .promo img { width: 56px; height: 56px; border-radius: 13px; flex: none; }
+    .promo p { flex: 1; }
+    .promo strong { display: block; font-weight: 600; }
+    .promo span { color: var(--muted); font-size: .95rem; }
+    .store { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 12px; background: var(--fg); color: var(--bg); font-weight: 600; font-size: .9rem; text-decoration: none; white-space: nowrap; }
+    .store:hover { color: var(--bg); opacity: .88; }
+    .store svg { width: 15px; height: 18px; fill: currentColor; }
+    .countries { columns: 3; column-gap: 24px; list-style: none; padding: 0 !important; margin-top: 12px; }
+    .doc .countries li { margin: 0; padding: 3px 0; break-inside: avoid; }
+    .example { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: .95rem; }
+    .example th, .example td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); }
+    .example th { color: var(--muted); font-weight: 500; }
+    .example td:last-child, .example th:last-child { text-align: right; padding-right: 0; }
+    .doc details { border-bottom: 1px solid var(--line); padding: 14px 0; }
+    .doc details:first-of-type { border-top: 1px solid var(--line); }
+    .doc summary { cursor: pointer; font-weight: 500; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+    .doc summary::-webkit-details-marker { display: none; }
+    .doc summary::after { content: "+"; color: var(--muted); font-weight: 400; }
+    .doc details[open] summary::after { content: "–"; }
+    .doc details > :not(summary) { margin-top: 10px; color: var(--muted); }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    @media (max-width: 640px) {
+      .calc { margin-left: -8px; margin-right: -8px; padding: 18px 16px; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .stay { grid-template-columns: 1fr 1fr 40px; gap: 8px; }
+      .stay input[type=date] { padding: 8px 6px; }
+      .remove { width: 40px; }
+      .countries { columns: 2; }
+      .promo { flex-wrap: wrap; padding: 18px; }
+      .promo p { flex-basis: calc(100% - 74px); }
+      .promo .store { margin-left: 74px; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do the entry and exit days count?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Any day you spend in the Schengen area counts as a full day, even a few hours. A trip from Monday to Friday is 5 days."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the 180-day period reset?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The window rolls: on every day you're in the Schengen area, look back over the last 180 days, including that day. You can never have more than 90 days in that window, so days free up one by one 180 days after you spent them."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do days in Ireland, Cyprus or the UK count?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Ireland and the UK aren't in the Schengen area, and Cyprus isn't a full member yet. Each sets its own rules for visitors, so time there doesn't count toward your Schengen 90 days."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do days in Bulgaria and Romania count?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Bulgaria and Romania are full members of the Schengen area since January 1, 2025, so days there count toward the same 90-day limit."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does time on a residence permit or long-stay visa count?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Generally no. Days you spend in a Schengen country on its residence permit or national long-stay (D) visa don't count toward your 90 days in that country. Check with the country's immigration authority for your situation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens if I overstay?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Overstaying can lead to a fine, removal, and a ban on entering the Schengen area. Since the Entry/Exit System records every entry and exit digitally, overstays are detected automatically at the border."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my travel data stored anywhere?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Only in your browser. This calculator runs on your device and saves your stays in your browser's local storage so they're there next time. Nothing is sent to us."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <main class="doc">
+    <a class="back" href="/trvl/">← TRVL</a>
+
+    <h1>Schengen 90/180 calculator</h1>
+    <p class="lede">Add your stays to see how many of your 90 days you've used, how many are left, when days free up, and how long your next trip can be. Free, no sign-up.</p>
+
+    <form class="calc" id="calc" novalidate onsubmit="return false">
+      <h2 id="stays-title">Your stays in the Schengen area</h2>
+      <p class="hint">Leave the exit date empty if you're still there.</p>
+      <div id="stays" role="list" aria-labelledby="stays-title"></div>
+      <div class="actions">
+        <button type="button" class="primary" id="add">+ Add a stay</button>
+        <button type="button" id="try-example">Try an example</button>
+        <button type="button" id="clear">Clear all</button>
+      </div>
+
+      <div class="ref">
+        <label class="field"><span>Check on</span><input type="date" id="ref" required></label>
+        <button type="button" id="today">Today</button>
+      </div>
+
+      <div class="stats" id="stats">
+        <div class="stat"><div class="label">Days used</div><div class="value" id="used">0 <small>/ 90</small></div><div class="sub" id="used-sub"></div></div>
+        <div class="stat" id="remaining-card"><div class="label" id="remaining-label">Days left</div><div class="value" id="remaining">90</div><div class="sub" id="remaining-sub">in this window</div></div>
+        <div class="stat"><div class="label">Next day frees up</div><div class="value date" id="next">–</div><div class="sub" id="next-sub"></div></div>
+        <div class="stat" id="fourth-card"><div class="label" id="fourth-label">All 90 days back</div><div class="value date" id="fourth">–</div><div class="sub" id="fourth-sub"></div></div>
+      </div>
+
+      <div class="timeline">
+        <svg id="bar" viewBox="0 0 180 1" preserveAspectRatio="none" role="img" aria-label="180-day window"></svg>
+        <div class="scale"><span id="scale-start"></span><span>180-day window</span><span id="scale-end"></span></div>
+      </div>
+
+      <p class="status" id="status" aria-live="polite"></p>
+
+      <div class="plan">
+        <h2>Plan a trip</h2>
+        <label class="field"><span>If I enter on</span><input type="date" id="plan"></label>
+        <output id="plan-out" for="plan" aria-live="polite"></output>
+      </div>
+
+      <p class="privacy">Private by design: your stays are saved only in this browser (local storage) so they're here next time. Nothing is sent to us.</p>
+    </form>
+
+    <div class="promo">
+      <img src="/trvl/images/icon.png" alt="" width="56" height="56">
+      <p><strong>TRVL logs your days in every country automatically.</strong><span>No typing dates: your iPhone logs each border crossing.</span></p>
+      <a class="store" href="https://apps.apple.com/app/id1487340379"><svg viewBox="0 0 17 21" aria-hidden="true"><path d="M14.2 11.2c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C3.7 5.3 2 6.4 1.1 8c-1.9 3.2-.5 8 1.3 10.6.9 1.3 2 2.7 3.3 2.6 1.3-.1 1.8-.9 3.4-.9s2 .9 3.4.8c1.4 0 2.3-1.3 3.2-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.8-1.1-2.9-4.3zM11.6 3.4c.7-.9 1.2-2.1 1.1-3.4-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.4z"/></svg>App Store</a>
+    </div>
+
+    <section>
+      <h2>The 90/180 rule</h2>
+      <p>Short-stay visitors can spend up to <strong>90 days in any 180-day period</strong> in the Schengen area. The area counts as one: days in France, Italy and Greece all add up to the same total.</p>
+      <p>The rule applies to non-EU travellers on short stays, whether you need a Schengen visa or not. That includes visa-exempt visitors such as citizens of the United States, the United Kingdom, Canada and Australia. It doesn't apply to citizens of the EU, Iceland, Liechtenstein, Norway or Switzerland. A few countries have older bilateral agreements that allow extra time, so check if yours does.</p>
+    </section>
+
+    <section>
+      <h2>Schengen countries</h2>
+      <p>The Schengen area has 29 countries: 25 EU member states plus Iceland, Liechtenstein, Norway and Switzerland.</p>
+      <ul class="countries">
+        <li>Austria</li>
+        <li>Belgium</li>
+        <li>Bulgaria</li>
+        <li>Croatia</li>
+        <li>Czechia</li>
+        <li>Denmark</li>
+        <li>Estonia</li>
+        <li>Finland</li>
+        <li>France</li>
+        <li>Germany</li>
+        <li>Greece</li>
+        <li>Hungary</li>
+        <li>Iceland</li>
+        <li>Italy</li>
+        <li>Latvia</li>
+        <li>Liechtenstein</li>
+        <li>Lithuania</li>
+        <li>Luxembourg</li>
+        <li>Malta</li>
+        <li>Netherlands</li>
+        <li>Norway</li>
+        <li>Poland</li>
+        <li>Portugal</li>
+        <li>Romania</li>
+        <li>Slovakia</li>
+        <li>Slovenia</li>
+        <li>Spain</li>
+        <li>Sweden</li>
+        <li>Switzerland</li>
+      </ul>
+      <p>Bulgaria and Romania became full members on January 1, 2025. Cyprus and Ireland are in the EU but not in the Schengen area: Ireland has opted out, and Cyprus is still completing its accession. Days there don't count toward your 90.</p>
+      <p class="hint">Last checked December 2026 against the <a href="https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en">European Commission</a>.</p>
+    </section>
+
+    <section>
+      <h2>How days are counted</h2>
+      <ul>
+        <li><strong>The window rolls.</strong> For any date, look back over the 180 days ending on that date, including it.</li>
+        <li><strong>Entry and exit days both count</strong>, even if you're only there for an hour.</li>
+        <li><strong>Overlapping stays count once.</strong> Each calendar day is counted at most once.</li>
+        <li><strong>Days free up 180 days later.</strong> A day you spent on January 10 stops counting on July 9.</li>
+      </ul>
+      <h3>Worked example</h3>
+      <p>On July 1, 2026, the window runs from January 3 to July 1, 2026.</p>
+      <table class="example">
+        <thead><tr><th scope="col">Stay</th><th scope="col">Days</th></tr></thead>
+        <tbody>
+          <tr><td>January 10 – February 19</td><td>41</td></tr>
+          <tr><td>May 1 – May 20</td><td>20</td></tr>
+          <tr><th scope="row">Used on July 1</th><td><strong>61</strong></td></tr>
+        </tbody>
+      </table>
+      <p>That leaves 29 days. The first day frees up on July 9, when January 10 drops out of the window, and the full 90 days are back on November 16 if you don't return before then.</p>
+    </section>
+
+    <section>
+      <h2>The Entry/Exit System</h2>
+      <p>Since April 10, 2026, the EU's Entry/Exit System (EES) records the entries and exits of non-EU short-stay travellers digitally at Schengen external borders, replacing passport stamps. It also counts your days automatically, so border guards see your 90/180 total when you arrive or leave. <a href="https://home-affairs.ec.europa.eu/news/entryexit-system-ees-fully-operational-2026-04-10_en">Source</a>.</p>
+    </section>
+
+    <section>
+      <h2>FAQ</h2>
+      <details>
+        <summary>Do the entry and exit days count?</summary>
+        <p>Yes. Any day you spend in the Schengen area counts as a full day, even a few hours. A trip from Monday to Friday is 5 days.</p>
+      </details>
+
+      <details>
+        <summary>Does the 180-day period reset?</summary>
+        <p>No. The window rolls: on every day you're in the Schengen area, look back over the last 180 days, including that day. You can never have more than 90 days in that window, so days free up one by one 180 days after you spent them.</p>
+      </details>
+
+      <details>
+        <summary>Do days in Ireland, Cyprus or the UK count?</summary>
+        <p>No. Ireland and the UK aren't in the Schengen area, and Cyprus isn't a full member yet. Each sets its own rules for visitors, so time there doesn't count toward your Schengen 90 days.</p>
+      </details>
+
+      <details>
+        <summary>Do days in Bulgaria and Romania count?</summary>
+        <p>Yes. Bulgaria and Romania are full members of the Schengen area since January 1, 2025, so days there count toward the same 90-day limit.</p>
+      </details>
+
+      <details>
+        <summary>Does time on a residence permit or long-stay visa count?</summary>
+        <p>Generally no. Days you spend in a Schengen country on its residence permit or national long-stay (D) visa don't count toward your 90 days in that country. Check with the country's immigration authority for your situation.</p>
+      </details>
+
+      <details>
+        <summary>What happens if I overstay?</summary>
+        <p>Overstaying can lead to a fine, removal, and a ban on entering the Schengen area. Since the Entry/Exit System records every entry and exit digitally, overstays are detected automatically at the border.</p>
+      </details>
+
+      <details>
+        <summary>Is my travel data stored anywhere?</summary>
+        <p>Only in your browser. This calculator runs on your device and saves your stays in your browser's local storage so they're there next time. Nothing is sent to us.</p>
+      </details>
+    </section>
+
+    <section>
+      <p class="hint">This calculator is a planning aid, not legal advice. It assumes the standard 90/180 rule and can't know about visas, residence permits or bilateral agreements that apply to you. Before you travel, confirm with the official authorities, such as the <a href="https://home-affairs.ec.europa.eu/policies/schengen/border-crossing_en">European Commission's short-stay calculator</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="y">2026</span> Pas à Pas Studio LLC. All rights reserved.
+    <nav><a href="/">Home</a> · <a href="/trvl/">TRVL</a> · <a href="/trvl/privacy">TRVL privacy</a> · <a href="/terms">Terms</a></nav>
+  </footer>
+  <script src="/trvl/schengen/schengen.js"></script>
+  <script src="/trvl/schengen/app.js"></script>
+</body>
+</html>
