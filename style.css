@@ -86,7 +86,7 @@ dt { color: var(--muted); }
   dt { padding-bottom: 0; border-bottom: 0; }
   dd { padding-top: 2px; }
   main { padding-top: 48px; padding-bottom: 72px; }
-  .site .logo img { width: 150px; }
+  .site .logo img { width: min(150px, 40vw); }
   .site .links { gap: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

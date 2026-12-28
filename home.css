@@ -50,7 +50,7 @@ main { max-width: none; padding: 0; }
 @media (max-width: 620px) {
   :root { --gutter: 20px; }
   .hero { min-height: 640px; }
-  .hero .logo img { width: 150px; }
+  .hero .logo img { width: min(150px, 40vw); }
   .hero h1 { font-size: 15.5vw; }
   .hero .intro { padding: 40px var(--gutter); }
   .hero .intro p { font-size: 1.1rem; margin-top: 32px; }
