@@ -3,67 +3,144 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pas à Pas Studio</title>
-  <meta name="description" content="Pas à Pas Studio LLC. Step by step, we build software.">
+  <title>Pas à Pas Studio: small apps, one step at a time</title>
+  <meta name="description" content="Pas à Pas is an independent studio in San Francisco making apps for music, games, sleep, travel, and more.">
   <link rel="canonical" href="https://pasapas.studio/">
   <meta property="og:title" content="Pas à Pas Studio">
-  <meta property="og:description" content="Pas à Pas Studio LLC. Step by step, we build software.">
+  <meta property="og:description" content="Pas à Pas is an independent studio in San Francisco making apps for music, games, sleep, travel, and more.">
   <meta property="og:url" content="https://pasapas.studio/">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M8 23h5v-5h5v-5h6' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <meta property="og:image" content="https://pasapas.studio/images/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/bricolage-grotesque-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=2">
+  <link rel="stylesheet" href="/home.css?v=2">
 </head>
-<body>
-  <main>
-    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M4 26h8v-8h8v-8h8" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<body class="home">
+  <header class="site hero">
+    <nav aria-label="Main">
+      <a class="logo" href="/"><img src="/images/logo.svg" alt="Pas à Pas Studio" width="190" height="47"></a>
+      <div class="links"><a href="#apps">Apps</a><a href="/contact">Contact</a></div>
+    </nav>
+    <svg class="walker" viewBox="1.5 1.5 9 9" aria-hidden="true">
+      <g class="w">
+        <path class="l" d="M5.2488 4.7214A.875 .875 0 0 1 6.7512 5.6186L4.1712 9.9386A.875 .875 0 0 1 2.6688 9.0414Z"/>
+        <path class="r" d="M5.2488 5.6186A.875 .875 0 0 1 6.7512 4.7214L9.3312 9.0414A.875 .875 0 0 1 7.8288 9.9386Z"/>
+        <path d="M4.5233 3.0184A.735 .735 0 0 1 5.1767 1.7016L6.4667 2.3416A.735 .735 0 0 1 5.8133 3.6584Z"/>
+      </g>
     </svg>
+    <div class="intro">
+      <h1><span>Small apps,</span> <span>one step</span> <span>at a time.</span></h1>
+      <p>Pas à Pas is an independent studio in San Francisco. We make apps for music, games, sleep, travel, and whatever we get curious about next.</p>
+    </div>
+  </header>
 
-    <h1>Pas à Pas Studio</h1>
-    <!-- TODO: replace with what the company does -->
-    <p class="tagline">An independent studio building software, one step at a time.</p>
-
-    <section aria-labelledby="about">
-      <h2 id="about">About</h2>
-      <!-- TODO: short company description -->
-      <p>Pas à Pas Studio LLC designs and develops digital products. <em>Pas à pas</em> is French for “step by step,” the way we like to work.</p>
+  <main>
+    <section class="apps" id="apps">
+      <h2>Nine apps so far</h2>
+      <ul>
+        <li>
+          <img src="/images/apps/lasido.jpg" alt="" width="104" height="104">
+          <div>
+            <h3><a href="https://apps.apple.com/app/id1250261050">LASIDO</a></h3>
+            <p>Learn to read sheet music, note by note.</p>
+          </div>
+        </li>
+        <li>
+          <img src="/images/apps/nanashi.jpg" alt="" width="104" height="104">
+          <div>
+            <h3><a href="https://apps.apple.com/app/id649608957">Nanashi</a></h3>
+            <p>A fast, cunning board game for two.</p>
+            <p class="more"><a href="https://play.google.com/store/apps/details?id=studio.pasapas.nanashi" aria-label="Nanashi: Google Play">Google Play</a><a href="https://www.nanashi.app/" aria-label="Nanashi: Play on the web">Play on the web</a></p>
+          </div>
+        </li>
+        <li>
+          <img src="/images/apps/chesstadum.jpg" alt="" width="104" height="104">
+          <div>
+            <h3><a href="https://apps.apple.com/app/id6842194551">Chesstadum</a></h3>
+            <p>Learn from the chess games you already play.</p>
+            <p class="more"><a href="https://play.google.com/store/apps/details?id=studio.pasapas.chesstadum" aria-label="Chesstadum: Google Play">Google Play</a><a href="https://www.chesstadum.com/" aria-label="Chesstadum: Website">Website</a></p>
+          </div>
+        </li>
+        <li>
+          <img src="/images/apps/screenmirroring.jpg" alt="" width="104" height="104">
+          <div>
+            <h3><a href="https://apps.apple.com/app/id6770664170">Screen Mirroring</a></h3>
+            <p>Put your iPhone on the TV.</p>
+            <p class="more"><a href="/screenmirroring/" aria-label="Screen Mirroring: Help">Help</a></p>
+          </div>
+        </li>
+        <li>
+          <img src="/images/apps/itoshi.jpg" alt="" width="104" height="104">
+          <div>
+            <h3><a href="https://apps.apple.com/app/id6752788715">itoshi</a></h3>
+            <p>Turn a selfie into a ridiculous AI video.</p>
+          </div>
+        </li>
+        <li>
+          <img src="/images/apps/guru.jpg" alt="" width="104" height="104">
+          <div>
+            <h3><a href="https://apps.apple.com/app/id1551854825">Guru</a></h3>
+            <p>Stories and breathing to fall asleep to.</p>
+            <p class="more"><a href="/sleepguru/" aria-label="Guru: Help">Help</a></p>
+          </div>
+        </li>
+        <li>
+          <img src="/images/apps/trvl.jpg" alt="" width="104" height="104">
+          <div>
+            <h3><a href="https://apps.apple.com/app/id1487340379">TRVL</a></h3>
+            <p>Count your days in every country.</p>
+            <p class="more"><a href="/trvl/" aria-label="TRVL: About and help">About and help</a><a href="/trvl/schengen/" aria-label="TRVL: Schengen calculator">Schengen calculator</a></p>
+          </div>
+        </li>
+        <li>
+          <img src="/images/apps/muddy.jpg" alt="" width="104" height="104">
+          <div>
+            <h3><a href="https://apps.apple.com/app/id6761290832">Muddy</a></h3>
+            <p>Follow every pot from idea to finished piece.</p>
+          </div>
+        </li>
+        <li>
+          <img src="/images/apps/doit.jpg" alt="" width="104" height="104">
+          <div>
+            <h3><a href="https://apps.apple.com/app/id6453684623">Do It</a></h3>
+            <p>Pick three things. Do them today.</p>
+          </div>
+        </li>
+      </ul>
     </section>
 
-    <section aria-labelledby="contact">
-      <h2 id="contact">Contact</h2>
-      <dl>
-        <dt>Email</dt>
-        <dd><a href="mailto:hello@pasapas.studio">hello@pasapas.studio</a></dd><!-- TODO: confirm address -->
-        <dt>Company</dt>
-        <dd>Pas à Pas Studio LLC</dd>
-        <dt>Address</dt>
-        <dd><address style="font-style: normal">3827 Judah St<br>San Francisco, CA 94122<br>USA</address></dd>
-      </dl>
+    <section class="about">
+      <h2>Pas à pas is French for “step by step”</h2>
+      <div>
+        <p>It’s how you learn to read music, get better at chess, or finish a pot. It’s also how we work: ship something useful, listen, then take the next step.</p>
+        <p>Our first app, Nanashi, came out in 2013. We’re still improving it.</p>
+      </div>
     </section>
   </main>
 
   <footer>
-    © <span id="y">2026</span> Pas à Pas Studio LLC. All rights reserved.
-    <nav><a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></nav>
+    <a class="mail" href="mailto:hello@pasapas.studio">hello@pasapas.studio</a>
+    <div class="legal">
+      <address>© <span id="y">2026</span> Pas a Pas Studio LLC. All rights reserved.<br>3827 Judah St, San Francisco, CA 94122, USA</address>
+      <nav aria-label="Legal"><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+    </div>
   </footer>
   <script>
     document.getElementById('y').textContent = new Date().getFullYear();
-
-    // Tagline arrives one word at a time.
-    const tagline = document.querySelector('.tagline');
-    tagline.innerHTML = tagline.textContent.trim().split(/\s+/)
-      .map((w, i) => `<span class="w" style="animation-delay:${1.2 + i * 0.12}s">${w}</span>`)
-      .join(' ');
 
     // Pointer leaves a trail of footprints ("pas" = footstep).
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const STRIDE = 34, SPREAD = 6;
       const svg = '<svg viewBox="0 0 10 20"><ellipse cx="5" cy="6" rx="4" ry="5.5"/><ellipse cx="5" cy="16" rx="3" ry="3.5"/></svg>';
       let last = null, left = true;
-      addEventListener('pointermove', (e) => {
+      document.querySelector('.hero').addEventListener('pointermove', (e) => {
         if (!last) { last = { x: e.clientX, y: e.clientY }; return; }
         const dx = e.clientX - last.x, dy = e.clientY - last.y;
         const dist = Math.hypot(dx, dy);

@@ -1,6 +1,13 @@
 # pasapas.studio
 
-Static site for Pas à Pas Studio LLC. Single `index.html`, no build step. Hosted on GitHub Pages.
+Static site for Pas a Pas Studio LLC. Plain HTML and CSS, no build step. Hosted on GitHub Pages.
+
+## Structure
+
+- `style.css`: brand colors, fonts, header, footer, and long-form pages. `home.css` adds the home page.
+- After changing either file, bump its `?v=` number in every page so browsers and Cloudflare don't pair new HTML with old CSS.
+- `fonts/`: Bricolage Grotesque and Instrument Sans, self-hosted under the SIL Open Font License.
+- `screenmirroring/receiver/`: the live Google Cast receiver. It uses none of the shared styles; keep its URL and code stable.
 
 ## Deploy
 
