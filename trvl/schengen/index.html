@@ -14,10 +14,9 @@
   <meta name="apple-itunes-app" content="app-id=1487340379">
   <link rel="icon" href="/trvl/images/icon.png">
   <link rel="apple-touch-icon" href="/trvl/images/icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="preload" href="/fonts/bricolage-grotesque-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=2">
   <style>
     :root { --trvl: #d61f2c; --card: #fff; color-scheme: light dark; }
     @media (prefers-color-scheme: dark) { :root { --trvl: #ff5a63; --card: #18181b; } }
@@ -47,8 +46,8 @@
     .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 24px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
     .stat { background: var(--card); padding: 14px 16px; min-width: 0; }
     .stat .label { font-size: .8rem; color: var(--muted); }
-    .stat .value { font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 2rem; line-height: 1.15; margin-top: 4px; }
-    .stat .value small { font-family: Inter, system-ui, sans-serif; font-size: .9rem; color: var(--muted); font-weight: 400; }
+    .stat .value { font-family: var(--display); font-weight: 800; letter-spacing: -0.02em; font-size: 2rem; line-height: 1.15; margin-top: 4px; }
+    .stat .value small { font-family: var(--text); letter-spacing: 0; font-size: .9rem; color: var(--muted); font-weight: 400; }
     .stat .value.date { font-size: 1.15rem; padding-top: 8px; white-space: nowrap; }
     .stat .sub { font-size: .8rem; color: var(--muted); margin-top: 2px; }
     .stat.alert .value { color: var(--trvl); }
@@ -162,6 +161,13 @@
   </script>
 </head>
 <body>
+  <header class="site">
+    <nav aria-label="Main">
+      <a class="logo" href="/"><img src="/images/logo.svg" alt="Pas à Pas Studio" width="172" height="43"></a>
+      <div class="links"><a href="/#apps">Apps</a><a href="/contact">Contact</a></div>
+    </nav>
+  </header>
+
   <main class="doc">
     <a class="back" href="/trvl/">← TRVL</a>
 
@@ -326,7 +332,7 @@
   </main>
 
   <footer>
-    © <span id="y">2026</span> Pas à Pas Studio LLC. All rights reserved.
+    © <span id="y">2026</span> Pas a Pas Studio LLC. All rights reserved.
     <nav><a href="/">Home</a> · <a href="/trvl/">TRVL</a> · <a href="/trvl/privacy">TRVL privacy</a> · <a href="/terms">Terms</a></nav>
   </footer>
   <script src="/trvl/schengen/schengen.js"></script>
