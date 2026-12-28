@@ -34,7 +34,7 @@ main { max-width: none; padding: 0; }
 .about p + p { margin-top: 1em; }
 
 .home footer { padding-top: 80px; }
-.home .mail { color: #fff; font: 800 clamp(1.9rem, 6.4vw, 5rem)/1 var(--display); letter-spacing: -0.045em; text-decoration-color: var(--yellow); text-decoration-thickness: .07em; text-underline-offset: .16em; }
+.home .mail { color: #fff; font: 800 clamp(1.7rem, 6.4vw, 5rem)/1 var(--display); letter-spacing: -0.045em; text-decoration-color: var(--yellow); text-decoration-thickness: .07em; text-underline-offset: .16em; }
 .home .mail:hover { text-decoration-thickness: .1em; }
 .legal { display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; align-items: flex-end; margin-top: 80px; }
 .legal address { font-style: normal; }
