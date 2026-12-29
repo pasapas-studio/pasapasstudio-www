@@ -20,7 +20,7 @@
   <link rel="preload" href="/fonts/bricolage-grotesque-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css?v=2">
-  <link rel="stylesheet" href="/home.css?v=3">
+  <link rel="stylesheet" href="/home.css?v=4">
 </head>
 <body class="home">
   <header class="site hero">
@@ -28,12 +28,22 @@
       <a class="logo" href="/"><img src="/images/logo.svg" alt="Pas à Pas Studio" width="190" height="47"></a>
       <div class="links"><a href="#apps">Apps</a><a href="/contact">Contact</a></div>
     </nav>
-    <svg class="walker" viewBox="1.5 1.5 9 9" aria-hidden="true">
-      <g class="w">
-        <path class="l" d="M5.2488 4.7214A.875 .875 0 0 1 6.7512 5.6186L4.1712 9.9386A.875 .875 0 0 1 2.6688 9.0414Z"/>
-        <path class="r" d="M5.2488 5.6186A.875 .875 0 0 1 6.7512 4.7214L9.3312 9.0414A.875 .875 0 0 1 7.8288 9.9386Z"/>
-        <path d="M4.5233 3.0184A.735 .735 0 0 1 5.1767 1.7016L6.4667 2.3416A.735 .735 0 0 1 5.8133 3.6584Z"/>
-      </g>
+    <svg class="paving" viewBox="0 0 38 38" aria-hidden="true">
+      <defs>
+        <g id="dots"><circle cx="1.875" cy="1.875" r=".875"/><circle cx="4.625" cy="1.875" r=".875"/><circle cx="7.375" cy="1.875" r=".875"/><circle cx="10.125" cy="1.875" r=".875"/><circle cx="1.875" cy="4.625" r=".875"/><circle cx="4.625" cy="4.625" r=".875"/><circle cx="7.375" cy="4.625" r=".875"/><circle cx="10.125" cy="4.625" r=".875"/><circle cx="1.875" cy="7.375" r=".875"/><circle cx="4.625" cy="7.375" r=".875"/><circle cx="7.375" cy="7.375" r=".875"/><circle cx="10.125" cy="7.375" r=".875"/><circle cx="1.875" cy="10.125" r=".875"/><circle cx="4.625" cy="10.125" r=".875"/><circle cx="7.375" cy="10.125" r=".875"/><circle cx="10.125" cy="10.125" r=".875"/></g>
+        <g id="up"><rect x="1" y="1" width="1.75" height="10" rx=".875"/><rect x="3.75" y="1" width="1.75" height="10" rx=".875"/><rect x="6.5" y="1" width="1.75" height="10" rx=".875"/><rect x="9.25" y="1" width="1.75" height="10" rx=".875"/></g>
+        <g id="along"><rect x="1" y="1" width="10" height="1.75" rx=".875"/><rect x="1" y="3.75" width="10" height="1.75" rx=".875"/><rect x="1" y="6.5" width="10" height="1.75" rx=".875"/><rect x="1" y="9.25" width="10" height="1.75" rx=".875"/></g>
+        <g id="walk"><rect width="12" height="12" rx="2.75"/><g fill="#ffc91f"><path d="M5.2488 4.7214A.875 .875 0 0 1 6.7512 5.6186L4.1712 9.9386A.875 .875 0 0 1 2.6688 9.0414Z"/><path d="M5.2488 5.6186A.875 .875 0 0 1 6.7512 4.7214L9.3312 9.0414A.875 .875 0 0 1 7.8288 9.9386Z"/><path d="M4.5233 3.0184A.735 .735 0 0 1 5.1767 1.7016L6.4667 2.3416A.735 .735 0 0 1 5.8133 3.6584Z"/></g></g>
+      </defs>
+      <use href="#dots" x="0" y="0" class="quiet"/>
+      <use href="#dots" x="13" y="0" class="quiet"/>
+      <use href="#walk" x="26" y="0"/>
+      <use href="#dots" x="0" y="13" class="quiet"/>
+      <use href="#dots" x="13" y="13" class="quiet"/>
+      <use href="#up" x="26" y="13"/>
+      <use href="#along" x="0" y="26"/>
+      <use href="#along" x="13" y="26"/>
+      <use href="#dots" x="26" y="26"/>
     </svg>
     <div class="intro">
       <h1><span>We got</span> <span>curious.</span> <span>We made</span> <span>an app.</span></h1>
