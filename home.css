@@ -4,7 +4,7 @@
 .hero nav { width: 100%; }
 .hero .logo img { width: 190px; }
 .hero .intro { margin-top: auto; padding: 64px var(--gutter); position: relative; }
-.hero h1 { font-size: clamp(3.4rem, 9.6vw, 8.4rem); letter-spacing: -0.042em; line-height: 0.9; }
+.hero h1 { font-size: clamp(3.4rem, 9.2vw, 7.6rem); letter-spacing: -0.042em; line-height: 0.9; }
 .hero h1 span { display: block; }
 .hero .intro p { font-size: 1.3rem; line-height: 1.4; max-width: 27em; margin-top: 44px; }
 .walker { position: absolute; right: var(--gutter); top: 150px; width: min(33vw, 410px); overflow: visible; fill: var(--ink); }
